@@ -1,0 +1,64 @@
+{
+  "version": "1.0",
+  "updatedAt": "2026-11-26",
+  "title": "明典人生 · 生平口述记录知情同意书",
+  "plainLanguageNote": "下面每条都用大白话写；看不懂的地方可以让晚辈念给您听，想清楚再勾。",
+  "sections": [
+    {
+      "key": "purpose",
+      "title": "为什么聊这些",
+      "body": "把您这一生的经历、家事、旧事慢慢记下来，整理成一份家庭传记，留给家里人和后人看。",
+      "required": true
+    },
+    {
+      "key": "scope",
+      "title": "聊些什么",
+      "body": "主要是日常对话和您讲过的原话记录；本阶段不录音、不录像，不收集与生平无关的健康、证件等敏感信息。",
+      "required": true
+    },
+    {
+      "key": "storage",
+      "title": "记下来的话放在哪",
+      "body": "记录保存在本系统里，由建档家属保管；不向任何第三方出售或公开。您随时可以让家属导出或删除。",
+      "required": true
+    },
+    {
+      "key": "withdrawal",
+      "title": "随时可以停下来",
+      "body": "您可以随时停止访谈；已经记下的某一段，您说不想留，就可以删掉；全部记录也可以要求清除。这不会影响家里正常相处。",
+      "required": true
+    },
+    {
+      "key": "sensitive",
+      "title": "不想说的可以不说",
+      "body": "问到难受、不愿提的事，您直接说不想讲，我们就不追问，也不勉强记录。",
+      "required": true
+    },
+    {
+      "key": "attribution",
+      "title": "传记上怎么写称呼",
+      "body": "可以用真名，也可以用笔名（化名）或不写名字；这个选择以后还能改。",
+      "required": true
+    }
+  ],
+  "scopeChoices": [
+    {
+      "key": "familyArchive",
+      "title": "家庭内部留存",
+      "body": "记录只供家里人和后人翻阅，不对外发表。",
+      "default": true
+    },
+    {
+      "key": "publicRelease",
+      "title": "对外公开使用（需单独同意）",
+      "body": "以后若要整理成文稿出版、发到网上或用于学术研究，会再单独征求您的同意；现在不勾，就只作家庭留存。",
+      "default": false
+    }
+  ],
+  "signBlock": {
+    "elderNameLabel": "受访人称呼",
+    "relationLabel": "经办人/家属与受访人关系",
+    "witnessLabel": "见证人（可选）",
+    "note": "签署表示您已听懂上面各项，是自愿同意的。"
+  }
+}

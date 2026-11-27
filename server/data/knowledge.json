@@ -1,0 +1,347 @@
+{
+  "schema_version": "0.1",
+  "search_date": "2026-11-26",
+  "search_note": "本轮经 PubMed / Europe PMC 检索并逐条阅读摘要核验；卷期页码等未在摘要中出现的字段标 null，不臆补。中文文献与口述史专著待授权数据源核验后另批入库。",
+  "level_definitions": {
+    "L1": "实证研究 / 系统综述 / Meta 分析 / RCT，有明确方法与出处",
+    "L2": "经典理论 / 权威综述 / 定性研究，学界通行但非单一实证",
+    "L3": "待核实观点或缺口条目，未核验前不进入 AI 守则正文"
+  },
+  "usage_discipline": "知识库条目只指导 AI「怎么问、怎么接」，不得作为老人的生平事实写入传记；每条保留检索日期与来源，可复审。 新增四字段口径：applicable_population 记证据适用人群与外推限制；evidence_age 记发表年代与时效/随访/质量说明（用发表年与事实说明，不写“较新/较旧”主观词）；action_scope 取受控词表，标明该条能约束 AI 的哪些动作；evidence_ref 以 DOI/PMID 短键指回 source，不重复抄题录；pending 条目四字段置 null，核验前不得作为守则依据。",
+  "libraries": {
+    "psychology": {
+      "description": "老年心理学：回忆与生命回顾、情绪调节、沟通策略。",
+      "entries": [
+        {
+          "id": "KB-P01",
+          "level": "L1",
+          "topic": "回忆交流与老人孤独感",
+          "claim": "回忆类交流可显著降低老人孤独感；亚组分析中小组形式优于个体，专业引导者优于非专业引导者。",
+          "application": "访谈基调为陪伴倾听；个体对话场景下，由规则引擎承担节奏、停顿与安全兜底；产品不宣称具有治疗作用。",
+          "source": {
+            "authors": "Yang H, Zhong Q, Han B, Pu Y, He R, Huang K, Jiao Y, Han R, Kong Q, Jia Y, Chen L",
+            "year": 2025,
+            "venue": "Age and Ageing",
+            "doi": "10.1093/ageing/afaf136",
+            "pmid": "40434177",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/40434177/"
+          },
+          "evidence_note": "22 项研究 Meta 分析（SMD=-1.52, 95%CI [-2.11,-0.93]）；样本构成未在摘要中细分，中国岭南社区认知正常老人的直接证据有限，外推需谨慎。",
+          "status": "verified",
+          "applicable_population": "孤独感相关老人；样本含小组与个体干预，一对一陪伴对话的直接证据有限。",
+          "evidence_age": {
+            "year": 2025,
+            "note": "22 项研究 Meta 分析；样本构成摘要未细分，外推需谨慎。"
+          },
+          "action_scope": [
+            "tone",
+            "autonomy"
+          ],
+          "evidence_ref": {
+            "doi": "10.1093/ageing/afaf136",
+            "pmid": "40434177"
+          }
+        },
+        {
+          "id": "KB-P02",
+          "level": "L1",
+          "topic": "回忆与生命回顾对晚年抑郁的效应",
+          "claim": "回忆与生命回顾对老年抑郁症状有中等偏大的改善效应；抑郁症状较重者效应更大。",
+          "application": "认可倾诉本身的情绪价值，但访谈目标是采集生平素材；不在产品内做抑郁评估或治疗承诺。",
+          "source": {
+            "authors": "Bohlmeijer E, Smit F, Cuijpers P",
+            "year": 2003,
+            "venue": "International Journal of Geriatric Psychiatry",
+            "doi": "10.1002/gps.1018",
+            "pmid": "14677140",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14677140/"
+          },
+          "evidence_note": "20 项对照研究随机效应 Meta，整体 d=0.84（95%CI 0.31-1.37）；年代较早，纳入研究质量参差，作者本人亦提出需足够效力的 RCT 确认。",
+          "status": "verified",
+          "applicable_population": "有抑郁症状的老人；临床样本。",
+          "evidence_age": {
+            "year": 2003,
+            "note": "年代较早，纳入研究质量参差，作者亦提出需足够效力的 RCT 确认。"
+          },
+          "action_scope": [
+            "claim-guard"
+          ],
+          "evidence_ref": {
+            "doi": "10.1002/gps.1018",
+            "pmid": "14677140"
+          }
+        },
+        {
+          "id": "KB-P03",
+          "level": "L1",
+          "topic": "生命回顾干预对老年抑郁的随访效应",
+          "claim": "生命回顾对老年抑郁干预后呈中等效应，随访期效应减弱为小效应。",
+          "application": "不向家属或老人承诺长期情绪改善；传记档案的长期价值在于留存生平，而非心理干预疗效。",
+          "source": {
+            "authors": "Al-Ghafri BR, Al-Mahrezi A, Chan MF",
+            "year": 2021,
+            "venue": "Pan African Medical Journal",
+            "doi": "10.11604/pamj.2021.40.168.30040",
+            "pmid": "34970410",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34970410/"
+          },
+          "evidence_note": "15 项 RCT Meta；干预后 d=-0.54（95%CI -0.71~-0.36），随访 d=-0.20（95%CI -0.41~-0.01）；长期维持效果证据弱。",
+          "status": "verified",
+          "applicable_population": "抑郁老人；RCT 随访样本。",
+          "evidence_age": {
+            "year": 2021,
+            "note": "干预后中等效应，随访衰减为小效应，长期维持证据弱。"
+          },
+          "action_scope": [
+            "claim-guard"
+          ],
+          "evidence_ref": {
+            "doi": "10.11604/pamj.2021.40.168.30040",
+            "pmid": "34970410"
+          }
+        },
+        {
+          "id": "KB-P04",
+          "level": "L1",
+          "topic": "小组回忆对认知完好及轻度认知损伤老人的作用",
+          "claim": "小组回忆干预对认知完好与 MCI 老人的抑郁症状、生活满意度有改善；对生活质量的影响尚不能得出有效结论。",
+          "application": "提问中可用同伴、邻里、集体记忆作为话题切口；不把生活质量改善作为产品宣传点。",
+          "source": {
+            "authors": "Wu Y, Xu H, Sui X, Zeng T, Leng X, Li Y, Li F",
+            "year": 2023,
+            "venue": "Archives of Gerontology and Geriatrics",
+            "doi": "10.1016/j.archger.2023.105103",
+            "pmid": "37354738",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37354738/"
+          },
+          "evidence_note": "24 篇（16 RCT + 8 准实验）系统综述，研究背景提及中国医疗资源约束；多数研究未设盲，证据强度受限。",
+          "status": "verified",
+          "applicable_population": "认知完好老人与轻度认知损伤（MCI）老人；多为小组研究。",
+          "evidence_age": {
+            "year": 2023,
+            "note": "24 篇（16 RCT + 8 准实验），多数未设盲，证据强度受限。"
+          },
+          "action_scope": [
+            "opening"
+          ],
+          "evidence_ref": {
+            "doi": "10.1016/j.archger.2023.105103",
+            "pmid": "37354738"
+          }
+        },
+        {
+          "id": "KB-P05",
+          "level": "L1",
+          "topic": "实物提示唤起记忆的方法（痴呆人群证据）",
+          "claim": "借助照片、音乐等 tangible prompts 唤起记忆、刺激对话，是回忆疗法的标准做法；痴呆人群中效应不一致且多为小到中等。",
+          "application": "提问模板优先使用食物、衣物、住所、旧物、照片、时令等具体切口；本条仅借鉴其提示方法，不照搬痴呆人群疗效结论。",
+          "source": {
+            "authors": "Woods B, O'Philbin L, Farrell EM, Spector AE, Orrell M",
+            "year": 2018,
+            "venue": "Cochrane Database of Systematic Reviews",
+            "doi": "10.1002/14651858.CD001120.pub3",
+            "pmid": "29493789",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29493789/"
+          },
+          "evidence_note": "22 项 RCT、1972 名痴呆患者；证据质量按 GRADE 逐 outcome 评定，生活质量、认知、沟通、情绪各域获益不一。本产品访谈对象为认知基本完好的老人，人群不可直接外推。",
+          "status": "verified",
+          "applicable_population": "痴呆患者；本产品访谈对象为认知基本完好老人，人群不可直接外推，仅借鉴实物提示方法。",
+          "evidence_age": {
+            "year": 2018,
+            "note": "Cochrane 22 项 RCT、1972 人；各域获益不一，GRADE 逐 outcome 评定。"
+          },
+          "action_scope": [
+            "opening"
+          ],
+          "evidence_ref": {
+            "doi": "10.1002/14651858.CD001120.pub3",
+            "pmid": "29493789"
+          }
+        },
+        {
+          "id": "KB-P06",
+          "level": "L1",
+          "topic": "创伤性往事回顾的边界与安全条件",
+          "claim": "结构化生命回顾与叙事暴露可用于老年创伤幸存者，但 RCT 排除了疑似痴呆、急性精神病性障碍与急性自杀风险者；创伤话题需在结构化、有支持条件下处理。",
+          "application": "安全回路依据：沉重话题先承接情绪再降级到轻松日常；会话内不二次强问；识别到高危信号（自伤/自杀言语、急性失控）时不承接访谈，提示联系专业心理援助与紧急资源。",
+          "source": {
+            "authors": "Forstmeier S, Zimmermann S, van der Hal E, Auerbach M, Kleinke K, Maercker A, Brom D",
+            "year": 2023,
+            "venue": "Journal of Traumatic Stress",
+            "doi": "10.1002/jts.22933",
+            "pmid": "37155933",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37155933/"
+          },
+          "evidence_note": "49 人 RCT（平均 81.5 岁）；治疗后 PTSD 症状未达显著，随访期达显著且效应量大；抑郁治疗后显著、随访不显著。本产品非治疗场景，仅取其伦理与排除边界。",
+          "status": "verified",
+          "applicable_population": "老年创伤幸存者；RCT 排除疑似痴呆、急性精神病性障碍与急性自杀风险者；治疗场景，本产品仅取伦理与排除边界。",
+          "evidence_age": {
+            "year": 2023,
+            "note": "49 人 RCT（平均 81.5 岁）；PTSD 与抑郁疗效结果不一，不外推为干预疗效。"
+          },
+          "action_scope": [
+            "safety"
+          ],
+          "evidence_ref": {
+            "doi": "10.1002/jts.22933",
+            "pmid": "37155933"
+          }
+        },
+        {
+          "id": "KB-P07",
+          "level": "L1",
+          "topic": "回忆疗法抗抑郁证据的不一致性",
+          "claim": "早期 RCT 结果不一，约半数研究显示抑郁显著下降，证据尚不一致。",
+          "application": "知识库引用回忆类研究时保留谨慎口径，不做「聊天即可治病」的表述。",
+          "source": {
+            "authors": "Hsieh HF, Wang JJ",
+            "year": 2003,
+            "venue": "International Journal of Nursing Studies",
+            "doi": "10.1016/s0020-7489(02)00101-3",
+            "pmid": "12667510",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12667510/"
+          },
+          "evidence_note": "9 项 RCT 系统综述，研究间异质性大；年代较早。",
+          "status": "verified",
+          "applicable_population": "抑郁老人；早期 RCT 综述样本。",
+          "evidence_age": {
+            "year": 2003,
+            "note": "9 项 RCT，研究间异质性大，年代较早，证据不一致。"
+          },
+          "action_scope": [
+            "claim-guard"
+          ],
+          "evidence_ref": {
+            "doi": "10.1016/s0020-7489(02)00101-3",
+            "pmid": "12667510"
+          }
+        },
+        {
+          "id": "KB-P08",
+          "level": "L2",
+          "topic": "社会情绪选择理论（SST）",
+          "claim": "当个体感知时间有限时，情绪调节目标优先于知识获取目标；年龄相关的社会动机差异与时间感知相关，且时间感知可被情境改变。",
+          "application": "访谈不做信息审问式连串提问；优先承接情绪与关系话题，让老人在被理解的感受中自然展开叙述。",
+          "source": {
+            "authors": "Carstensen LL, Isaacowitz DM, Charles ST",
+            "year": 1999,
+            "venue": "American Psychologist",
+            "doi": "10.1037//0003-066x.54.3.165",
+            "pmid": "10199217",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10199217/"
+          },
+          "evidence_note": "理论奠基性综述论文，属经典理论而非单一实证；后续跨文化检验仍在累积。",
+          "status": "verified",
+          "applicable_population": "成人年龄与社会动机；理论命题，跨文化检验仍在累积。",
+          "evidence_age": {
+            "year": 1999,
+            "note": "理论奠基综述，非单一实证。"
+          },
+          "action_scope": [
+            "tone",
+            "autonomy"
+          ],
+          "evidence_ref": {
+            "doi": "10.1037//0003-066x.54.3.165",
+            "pmid": "10199217"
+          }
+        }
+      ]
+    },
+    "methodology": {
+      "description": "口述史与叙事访谈方法论：访谈伦理、追问技巧、叙事主体性。",
+      "entries": [
+        {
+          "id": "KB-M01",
+          "level": "L2",
+          "topic": "老人叙事中的能动性与访谈者位置",
+          "claim": "退休/老年访谈中，受访者会主动质疑主流叙事、应对意外变化、重构生活重心；叙事框架由受访者与访谈者共同建构。",
+          "application": "跟随老人自己的叙事顺序与措辞，不替其定性、不强行按预设提纲推进；老人主动转换话题时记录线索，择机再回到主线。",
+          "source": {
+            "authors": "Kosonen H, Nikander P, Lumme-Sandt K",
+            "year": 2025,
+            "venue": "International Journal of Qualitative Studies on Health and Well-being",
+            "doi": "10.1080/17482631.2025.2592419",
+            "pmid": "41319197",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41319197/"
+          },
+          "evidence_note": "定性纵向研究，3 个代表性案例（总体 20 名芬兰邮政工人）；结论属阐释性发现，不做统计推广。",
+          "status": "verified",
+          "applicable_population": "退休/老年受访者；定性案例（3 例，总体 20 名芬兰邮政工人），阐释性发现不做统计推广。",
+          "evidence_age": {
+            "year": 2025,
+            "note": "定性纵向研究。"
+          },
+          "action_scope": [
+            "autonomy",
+            "opening"
+          ],
+          "evidence_ref": {
+            "doi": "10.1080/17482631.2025.2592419",
+            "pmid": "41319197"
+          }
+        },
+        {
+          "id": "KB-M02",
+          "level": "L3",
+          "topic": "口述史经典方法论专著",
+          "claim": "待补：口述史访谈伦理、记忆与叙述可靠性、追问技巧的经典专著（如 Paul Thompson 等），需核验版本、译者与出版信息后入库。",
+          "application": "核验通过前，不作为 AI 守则的直接依据；当前访谈规则以用户给定六条规范为准。",
+          "source": {
+            "authors": null,
+            "year": null,
+            "venue": null,
+            "doi": null,
+            "pmid": null,
+            "url": null
+          },
+          "evidence_note": "PubMed 不收录史学专著；需经图书馆目录或权威书单核验版本信息后再著录。",
+          "status": "pending",
+          "applicable_population": null,
+          "evidence_age": null,
+          "action_scope": [],
+          "evidence_ref": null
+        },
+        {
+          "id": "KB-M03",
+          "level": "L3",
+          "topic": "中文老年心理与口述史实证文献",
+          "claim": "待补：中文语境下老年沟通、回忆叙事、口述史方法的可核验实证研究；需 CNKI/万方等授权数据源检索并逐条核对题录。",
+          "application": "核验通过前，知识库行为指导仅依据上述英文核验条目，不凭印象引用中文结论。",
+          "source": {
+            "authors": null,
+            "year": null,
+            "venue": null,
+            "doi": null,
+            "pmid": null,
+            "url": null
+          },
+          "evidence_note": "当前环境未挂载中文期刊检索通道；按 reference-curation 门规，无权威来源不列具体条目。",
+          "status": "pending",
+          "applicable_population": null,
+          "evidence_age": null,
+          "action_scope": [],
+          "evidence_ref": null
+        }
+      ]
+    }
+  },
+  "gaps": [
+    {
+      "id": "KB-G01",
+      "note": "岭南方言区（广府/潮汕/客家/雷州）老年沟通习惯与记忆表达的实证研究：未检索到可核验条目，留待后续专项检索。"
+    },
+    {
+      "id": "KB-G02",
+      "note": "认知正常社区老人（非患者、非机构人群）的一对一回忆对话研究：现有证据多来自小组干预、MCI/痴呆或临床抑郁样本，个体陪伴式访谈的直接证据有限。"
+    }
+  ],
+  "boundary_statement": "本产品定位为生平素材采集与传记整理，不是心理治疗工具；知识库证据用于约束 AI 的提问方式与安全边界。访谈中若识别出临床抑郁、创伤后症状或高危信号，应提示家属陪同寻求专业医疗/心理援助，产品本身不做诊断与干预。",
+  "scope_definitions": {
+    "tone": "访谈基调与陪伴分寸",
+    "opening": "话题切口与提问素材",
+    "safety": "安全回路、情绪降级与高危边界",
+    "claim-guard": "疗效、定论与宣传口径约束",
+    "autonomy": "受访者自主：拒绝、跑题、停顿与叙事顺序"
+  }
+}

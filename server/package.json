@@ -1,0 +1,15 @@
+{
+  "name": "mingdian-life-server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "明典人生访谈系统后端：规则兜底 + 模型追问混合架构，provider 抽象可替换",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  },
+  "dependencies": {
+    "docx": "^9.16.0",
+    "express": "^5.3.0"
+  }
+}
