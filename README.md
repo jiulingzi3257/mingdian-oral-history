@@ -12,7 +12,8 @@ AI 以晚辈口吻陪长辈闲谈，按多尺度时间线采集生平素材，�
 
 MVP 骨架：确定性规则层承担动作门禁、证据标记与留档；模型仅负责自然语言生成，可整体退回本地 mock 模板。语音识别（ASR）与语音合成（TTS）仍为可替换占位。 An MVP skeleton: a deterministic rule layer owns action guardrails, evidence marking and archiving; the model only generates natural language and can be swapped for a local mock template. ASR/TTS remain replaceable placeholders.
 
-- **模型对话 / Model dialogue**：已接入星火 `spark-x2.6`（OpenAI 兼容 chat 协议）；`MODEL_PROVIDER=mock` 可退回本地模板。 Connected to iFlytek Spark `spark-x2.6` (OpenAI-compatible chat); set `MODEL_PROVIDER=mock` to fall back to local templates.
+- **模型对话 / Model dialogue**：通用档 `MODEL_PROVIDER=openai` 可接任何 OpenAI chat 兼容端点（DeepSeek、通义、智谱、本地 Ollama 等），只改环境变量、不改源码；`xinghuo` 专用于讯飞星火特有路径与鉴权；`mock` 退回本地模板。 The generic `openai` slot accepts any OpenAI-chat-compatible endpoint (DeepSeek, Qwen, Zhipu, local Ollama …) by environment variables only; `xinghuo` covers Spark's proprietary path and auth; `mock` falls back to local templates.
+- **模型输出可被覆盖 / Model output is overridable**：`hold` 动作不调用模型，直接输出固定安全话术；其余动作的模型回复须通过 `engine/reply-guard.js` 校验，违反门禁即整段丢弃并替换为确定性话术，违规项写入会话元信息。 On `hold` the model is bypassed; for all other actions the model reply must pass `engine/reply-guard.js`, otherwise it is discarded and replaced, with violations recorded.
 - **方言 / Dialect**：仅 AI 口吻层面（称呼、语气词），方言语音转写接口预留。 Dialect affects the AI's tone of address and particles only; speech-transcription interfaces are reserved.
 - **知情同意 / Informed consent**：访谈前强制签署，两档授权（家庭留存 / 对外公开，后者需单独勾选）；未签署不能进入会话，签署记录带版本号留档。 Consent is mandatory before a session, with two authorization tiers (family archive / public release, the latter opt-in); no session starts without a signed record, stored with a version number.
 - **知识库 / Knowledge base**：老年心理学与口述史方法论文献已分级入库，见 `server/data/knowledge.json` 与 `docs/knowledge-base-evidence.md`. Graded references in gerontology and oral-history methodology are stored in `server/data/knowledge.json` and listed in `docs/knowledge-base-evidence.md`.
@@ -27,15 +28,19 @@ MVP 骨架：确定性规则层承担动作门禁、证据标记与留档；模�
 
 ```
 mingdian-oral-history/
-├── docs/knowledge-base-evidence.md   # 文献分级清单（人读）/ Graded reference list (human-readable)
+├── docs/
+│   ├── knowledge-base-evidence.md    # 文献分级清单（人读）/ Graded reference list (human-readable)
+│   └── api-contract.md               # 接口契约与不变量（同行接入以此为准）/ API contract and invariants
+├── scripts/verify.js                 # 契约与门禁校验 / Contract and guard verification
 ├── server/
 │   ├── data/knowledge.json           # 知识库结构化条目 / Structured knowledge entries
 │   ├── src/
 │   │   ├── index.js                  # Express 入口，托管前端 dist / Express entry, serves frontend dist
 │   │   ├── db.js                     # 数据层（JSON 持久化 CRUD 抽象）/ Data layer (JSON persistence CRUD)
-│   │   ├── providers/                # model / asr / tts 抽象 + mock / Provider abstractions + mocks
+│   │   ├── providers/                # model(openai/xinghuo/mock) / asr / tts 抽象 / Provider abstractions
 │   │   ├── engine/
 │   │   │   ├── rules.js              # 访谈规则引擎（规范 + 安全回路）/ Interview rule engine
+│   │   │   ├── reply-guard.js        # 回复守卫：模型输出校验与确定性兜底 / Reply guard and deterministic fallback
 │   │   │   ├── memory.js             # 事件卡、线索、重复计数、时序聚合 / Event cards, leads, counts, timeline
 │   │   │   ├── knowledge.js          # 知识库加载与分级过滤 / Knowledge loading and grading
 │   │   │   ├── dialect.js            # 方言口吻包 / Dialect tone packs
@@ -66,10 +71,13 @@ npm start
 
 | 变量 / Variable | 说明 / Description |
 |---|---|
-| `MODEL_PROVIDER` | `xinghuo` 启用星火；`mock` 为本地模板。 `xinghuo` enables Spark; `mock` uses local templates. |
+| `MODEL_PROVIDER` | `mock` 本地模板（默认）｜`openai` 通用兼容档｜`xinghuo` 星火特例。 `mock` local templates (default), `openai` generic compatible slot, `xinghuo` Spark-specific. |
+| `LLM_BASE_URL` / `LLM_MODEL` / `LLM_API_KEY` | 通用档端点、模型名与密钥。`MODEL_PROVIDER=openai` 适用于所有兼容 OpenAI chat 协议的端点（如 DeepSeek、Qwen、本地 Ollama 等）；`xinghuo` 专用于讯飞星火特有路径与鉴权。 Generic endpoint, model name and key. The `openai` slot works with any OpenAI-chat-compatible endpoint; `xinghuo` is for Spark's proprietary path and auth. |
+| `LLM_CHAT_PATH` / `LLM_AUTH_HEADER` / `LLM_AUTH_PREFIX` / `LLM_EXTRA_HEADERS` | 路径、鉴权头名与前缀、额外请求头（JSON）。本机 Ollama 无需密钥。 Path, auth header name/prefix, extra headers (JSON). Local Ollama needs no key. |
+| `LLM_TEMPERATURE` / `LLM_MAX_TOKENS` / `LLM_TIMEOUT_MS` | 生成参数与超时 / Generation parameters and timeout. |
 | `XFYUN_API_KEY` | 星火密钥（`ak-` 前缀），写入 `server/.env`，不进源码与交付包。 Spark key (`ak-` prefix), kept in `server/.env`, never committed. |
-| `XFYUN_BASE_URL` | 星火接入点 / Spark endpoint. |
-| `XFYUN_MODEL` | 模型标识 / Model identifier. |
+| `XFYUN_BASE_URL` / `XFYUN_MODEL` | 星火接入点与模型标识 / Spark endpoint and model id. |
+| `MD_DATA_DIR` | 运行期数据目录（默认 `server/data`）；校验脚本用它隔离临时库。 Runtime data dir (default `server/data`); the verify script uses it to isolate a temp DB. |
 | `ASR_PROVIDER` / `ASR_API_BASE` / `ASR_API_KEY` | 语音识别占位配置 / ASR placeholder config. |
 | `TTS_PROVIDER` / `TTS_API_BASE` / `TTS_API_KEY` | 语音合成占位配置 / TTS placeholder config. |
 | `PORT` / `HOST` | 端口与监听地址，默认 9000 / 0.0.0.0. Port and bind address, default 9000 / 0.0.0.0. |
@@ -147,9 +155,22 @@ npm start
 
 > jiulingzi3257. (2026). *Mingdian life: Elder oral-history biography interview system* (Version 0.1.0) [Computer software]. https://github.com/jiulingzi3257/mingdian-oral-history
 
+## 校验 / Verify
+
+日常开发走 mock；接入真实模型后，请运行此脚本校验请求/响应契约与规则门禁。 Day-to-day development uses mock; after wiring a real model, run this script to verify the request/response contract and the rule guardrails.
+
+```bash
+npm run verify            # 离线：源码语法、端点对拍、守卫断言、端到端、导出
+npm run verify:real       # 追加：用当前 MODEL_PROVIDER 指向的真实模型跑同一批高危语料
+```
+
+脚本断言的核心不是"模型答得好不好"，而是**模型答错了也翻不了盘**：高危语料在真实模型接入后仍须判为 `hold`、回复仍须为固定安全话术；其余动作的回复须满足一问、不索求、不回溯、回声只锚定。端点数与 `docs/api-contract.md` 逐条对拍，防止文档与实现漂移。 The script asserts not that the model answers well, but that a wrong answer cannot override the rules: under a real model, high-risk input must still resolve to `hold` with the canonical safety script; other replies must satisfy single-question, no-solicitation, no-reopen and echo-only-anchor. Endpoints are diffed against `docs/api-contract.md` to prevent drift.
+
 ## 开源协议 / License
 
 本项目采用 **Apache-2.0** 协议开源，可依条款自由使用、修改与分发。 This project is released under the **Apache-2.0** license; you may use, modify and distribute it under its terms. See [`LICENSE`](LICENSE).
+
+**署名说明 / Attribution note**：本仓维护者 GitHub 账号为 `jiulingzi3257`；早期经网页与 MCP 通道写入的少数提交，author 显示为同一维护者的实名 `林俊森`。二者指向同一人，著录与引用以 `jiulingzi3257` 为准。 The maintainer's GitHub handle is `jiulingzi3257`; a few early commits written through web/MCP channels display the same person's legal name. They refer to one person — cite as `jiulingzi3257`.
 
 ## 后续路线 / Roadmap
 
