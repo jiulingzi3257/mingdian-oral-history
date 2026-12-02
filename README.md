@@ -41,7 +41,7 @@ mingdian-oral-history/
 │   │   ├── engine/
 │   │   │   ├── rules.js              # 访谈规则引擎（规范 + 安全回路）/ Interview rule engine
 │   │   │   ├── reply-guard.js        # 回复守卫：模型输出校验与确定性兜底 / Reply guard and deterministic fallback
-│   │   │   ├── memory.js             # 事件卡、线索、重复计数、时序聚合 / Event cards, leads, counts, timeline
+│   │   │   ├── memory.js             # 事件卡、线索、重复计数、时序聚合 / Event cards, leads, counts, timelines
 │   │   │   ├── knowledge.js          # 知识库加载与分级过滤 / Knowledge loading and grading
 │   │   │   ├── dialect.js            # 方言口吻包 / Dialect tone packs
 │   │   │   └── prompts.js            # 模型提示词组装 / Prompt assembly
