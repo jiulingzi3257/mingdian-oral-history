@@ -15,6 +15,8 @@
     "dev:server": "npm run dev --prefix server",
     "dev:web": "npm run dev --prefix web",
     "build": "npm run build --prefix web",
-    "start": "npm start --prefix server"
+    "start": "npm start --prefix server",
+    "verify": "node scripts/verify.js",
+    "verify:real": "node scripts/verify.js --real"
   }
 }

@@ -5,13 +5,21 @@ node_modules/
 dist/
 dist-ssr/
 
-# Environment credentials: keep .env out of version control, but ship the example template
+# Environment credentials: keep every .env out of version control, but ship the example template
 .env
 .env.*
+.env.local
+!.env.example
 !server/.env.example
 
 # Runtime database (interview / consent / event records; never published)
 server/data/db.json
+server/data/db*.json
+!server/data/knowledge.json
+!server/data/consent-template.json
+*.bak
+*.tmp
+switch-*.json
 
 # Logs and editor files
 *.log
