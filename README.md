@@ -128,7 +128,7 @@ npm start
 
 - 本产品定位口述素材整理，**不是心理治疗**；识别临床抑郁/创伤/高危信号时提示寻求专业帮助。 Oral-material organization only, **not psychotherapy**; high-risk signals prompt referral to professionals.
 - 实体提取为规则粗匹配（MVP）：人物靠亲属称谓、地点靠后缀字、物件仅限食物词表；旧物/场所/地名覆盖有限。 Entity extraction is coarse rule matching in the MVP; coverage of objects and places is limited.
-- 高危 `hold` 分支由模型生成安全确认问句，规则层只保证不承接访谈往事。 The `hold` branch's safety wording is model-generated; the rule layer only guarantees the interview does not continue.
+- 高危 `hold` 分支不调用模型，由规则层直接输出固定安全话术；但该话术目前只有一套、未按高危类型（绝望/自伤/受虐/丧亲）细分共情，也未经临床或社工专业审校。 On `hold` the model is bypassed and the rule layer emits one fixed safety script; it is not yet tailored per risk type (despair / self-harm / abuse / bereavement) and has not been clinically or professionally reviewed.
 - 知识库证据多来自西方/机构样本，岭南社区认知正常老人的直接证据有限（见 `docs/` gaps）。 Most evidence comes from Western/institutional samples; direct evidence for cognitively intact elders in Lingnan communities is limited.
 
 ## 部署现状 / Deployment Status
