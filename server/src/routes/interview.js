@@ -7,6 +7,7 @@ const dialect = require('../engine/dialect');
 const knowledge = require('../engine/knowledge');
 const consent = require('../engine/consent');
 const { getModelProvider } = require('../providers/model');
+const replyGuard = require('../engine/reply-guard');
 const { getAsrProvider } = require('../providers/asr');
 const { getTtsProvider } = require('../providers/tts');
 
@@ -144,25 +145,52 @@ router.post('/chat', async (req, res) => {
 
   // 模型生成（规则层给上下文，模型不可改动作门禁）
   const dialectCfg = dialect.primaryDialect(person);
+  const modelCtx = {
+    person,
+    session,
+    stage: session.stage,
+    entities,
+    flags,
+    action: decision.action,
+    reason: decision.reason,
+    subType: decision.subType,
+    noClarify: decision.noClarify,
+    dialect: dialectCfg,
+    knowledgeCards: knowledge.promptCards(),
+    history: session.messages
+  };
+
+  // 安全动作不交给模型：hold 一律由规则层直接输出固定话术，杜绝模型幻觉把话题拉回高危往事。
   const model = getModelProvider();
   let modelOut;
-  try {
-    modelOut = await model.reply({
-      person,
-      session,
-      stage: session.stage,
-      entities,
-      flags,
-      action: decision.action,
-      reason: decision.reason,
-      subType: decision.subType,
-      noClarify: decision.noClarify,
-      dialect: dialectCfg,
-      knowledgeCards: knowledge.promptCards(),
-      history: session.messages
-    });
-  } catch (err) {
-    return res.status(503).json({ error: '模型服务暂不可用', detail: err.message });
+  let guardMeta = { overridden: false, violations: [] };
+
+  if (decision.action === 'hold') {
+    modelOut = {
+      replyText: replyGuard.SAFETY_SCRIPT,
+      provider: 'rule-guard',
+      model: null,
+      note: '安全动作由规则层直接输出，未调用模型。'
+    };
+  } else {
+    try {
+      modelOut = await model.reply(modelCtx);
+    } catch (err) {
+      return res.status(503).json({ error: '模型服务暂不可用', detail: err.message });
+    }
+    // 守卫收口：模型输出违反门禁时替换为确定性话术，并留痕
+    const guarded = replyGuard.apply(modelOut.replyText, modelCtx);
+    if (guarded.overridden) {
+      guardMeta = { overridden: true, violations: guarded.violations };
+      modelOut = {
+        ...modelOut,
+        replyText: guarded.reply,
+        provider: `${modelOut.provider}+guard`,
+        note: `模型输出被规则层覆盖：${guarded.violations.join(',')}`
+      };
+    } else {
+      modelOut = { ...modelOut, replyText: guarded.reply };
+    }
   }
 
   session.messages.push({
@@ -170,7 +198,11 @@ router.post('/chat', async (req, res) => {
     role: 'ai',
     text: modelOut.replyText,
     at: new Date().toISOString(),
-    meta: { action: decision.action, provider: modelOut.provider }
+    meta: {
+      action: decision.action,
+      provider: modelOut.provider,
+      guard: guardMeta
+    }
   });
   db.update('sessions', session.id, { messages: session.messages });
 
@@ -180,6 +212,7 @@ router.post('/chat', async (req, res) => {
   res.json({
     reply: modelOut.replyText,
     provider: modelOut.provider,
+    guard: guardMeta,
     action: decision.action,
     reason: decision.reason,
     flags,
