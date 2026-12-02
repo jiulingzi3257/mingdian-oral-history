@@ -54,4 +54,47 @@ function buildUserContext({ session, recentMessages, pendingLeads, events }) {
   ].join('\n');
 }
 
-module.exports = { buildSystemPrompt, buildUserContext, ROLE_RULES, SAFETY_RULE };
+/** 含糊四态对应的单轮约束；仅供模型侧提示，不改变规则层的动作判定。 */
+const SUBTYPE_HINTS = {
+  anchor_ambiguous: '【回声约束】本轮只把老人含糊提到的锚点复述回去请其确认，一句确认问句即可；不要开启新话题，不要追问其他细节，不要延伸到别的人、事、物。',
+  detail_ambiguous: '【克制约束】细节含糊，不就该处追问；承接后转到已明确的实体或暖场切口。',
+  sensitive_ambiguous: '【克制约束】情绪敏感语境中的含糊，不做澄清，先承接情绪再降级。',
+  refusal_signal: '【克制约束】对方已表示不愿谈及，不再追问该话题。'
+};
+
+/**
+ * 组装单轮对话消息（system + 最近历史 + 本轮指令）。
+ * 协议无关：任何 OpenAI 兼容或自研适配器都调用此函数，避免各厂商各写一套守则而漂移。
+ */
+function buildTurnMessages(ctx) {
+  const entities = ctx.entities || {};
+  const dialectCfg = ctx.dialect || { label: '普通话', note: '' };
+  const system = buildSystemPrompt(ctx.person, dialectCfg);
+
+  const history = (ctx.history || []).slice(-6).map((m) => ({
+    role: m.role === 'ai' ? 'assistant' : 'user',
+    content: m.text
+  }));
+
+  const closeInstruction = (ctx.action === 'echo' && ctx.subType === 'anchor_ambiguous')
+    ? '本轮不要开启新问题；除确认问句外，不要延伸到别的人、事、物。'
+    : '请先简短承接对方的话，再只提一个问题；不要评判、不要催促。';
+
+  const userHint = [
+    `【本轮规则动作】${ctx.action}：${ctx.reason || ''}`,
+    SUBTYPE_HINTS[ctx.subType] || '',
+    `【长辈刚说】${entities.rawSnippet || ''}`,
+    (entities.people || []).length ? `【提到的人物】${entities.people.join('、')}` : '',
+    (entities.places || []).length ? `【提到的地点】${entities.places.join('、')}` : '',
+    (entities.objects || []).length ? `【提到的物件】${entities.objects.join('、')}` : '',
+    closeInstruction
+  ].filter(Boolean).join('\n');
+
+  return [
+    { role: 'system', content: system },
+    ...history,
+    { role: 'user', content: userHint }
+  ];
+}
+
+module.exports = { buildSystemPrompt, buildUserContext, buildTurnMessages, ROLE_RULES, SAFETY_RULE, SUBTYPE_HINTS };
