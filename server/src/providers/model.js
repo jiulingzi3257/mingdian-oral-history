@@ -1,75 +1,42 @@
 'use strict';
 /**
  * 模型 Provider 抽象：规则层产出动作门禁与实体，模型只负责自然语言生成。
- * - MockModel：本地模板生成，骨架阶段跑通流程，不调用外部服务。
- * - XinghuoProvider：星火 spark-x2.6（OpenAI 兼容 chat），凭证走环境变量。
- * 切换：MODEL_PROVIDER=xinghuo 启用；默认 mock。
+ *
+ * 内置实现：
+ *   - MockModel          本地模板生成，零外网，默认档；
+ *   - OpenAICompatProvider 通用 OpenAI chat 协议实现（Base URL / Key / Model 全走环境变量）；
+ *   - XinghuoProvider    讯飞星火特例（专有路径与鉴权，继承通用实现后覆写默认值）。
+ *
+ * 切换：MODEL_PROVIDER=mock | openai | xinghuo（默认 mock）。
+ * 任何 OpenAI 兼容端点（DeepSeek、Qwen、智谱、本地 Ollama / vLLM / LM Studio）都走 openai 一档。
  */
-const rules = require('../engine/rules');
-const knowledge = require('../engine/knowledge');
 const { XinghuoProvider } = require('./xinghuo');
-
-const EMPATHY = [
-  '我听着呢，您慢慢讲。',
-  '嗯，这段经历我记下了。',
-  '您接着说，我在听。'
-];
-
-const HEAVY_EMPATHY = '这事放在心里不轻，您愿意讲出来就好。';
-const RESPECT_ACK = '好的，这段咱们先放一放，不勉强。';
-
-function pick(arr) {
-  return arr[Math.floor(Math.random() * arr.length)];
-}
+const { OpenAICompatProvider } = require('./openai-compat');
+const guard = require('../engine/reply-guard');
+const rules = require('../engine/rules');
 
 class MockModel {
   constructor() {
-    this.name = 'mock-model';
+    this.name = 'mock';
   }
 
-  reply(ctx) {
-    const { action, entities } = ctx;
-    let replyText;
-
-    switch (action) {
-      case 'hold':
-        replyText = SAFETY_SCRIPT;
-        break;
-      case 'respect':
-        replyText = `${RESPECT_ACK} 换个轻松的——${rules.pickWarmup(ctx.stage).warmup}`;
-        break;
-      case 'de-escalate':
-        replyText = `${HEAVY_EMPATHY} 心里难受的事，不用勉强往细里说。咱们说点宽心的：${rules.pickWarmup(ctx.stage).warmup}`;
-        break;
-      case 'echo': {
-        const anchor = entities.people[0] || entities.places[0] || entities.objects[0];
-        replyText = anchor
-          ? `您刚提到${anchor}，我再跟您确认一声，是这样吗？`
-          : `您说的这段我记下了，慢慢想，不着急。`;
-        break;
-      }
-      case 'follow-up':
-        replyText = `${pick(EMPATHY)} ${rules.buildFollowUp(entities) || rules.pickWarmup(ctx.stage).stageTopic}`;
-        break;
-      default:
-        replyText = rules.pickWarmup(ctx.stage).warmup;
-    }
-
-    replyText = rules.enforceSingleQuestion(replyText);
+  async reply(ctx) {
     return {
-      replyText,
+      replyText: rules.enforceSingleQuestion(guard.fallbackReply(ctx)),
       provider: this.name,
-      note: 'mock 生成：真实模型接入后，同接口返回自然追问。'
+      model: 'local-template',
+      note: 'mock 生成：本地模板，不调用外部服务。'
     };
   }
 }
 
-const SAFETY_SCRIPT = '您现在说的情况让我有些担心。这里只是聊天记录，不能替代专业帮助；建议您先歇一歇，也请家里人陪您找医生或心理援助渠道说说心里话。我们今天先聊点轻松的，好吗？';
-
 function getModelProvider() {
-  const kind = process.env.MODEL_PROVIDER || 'mock';
+  const kind = String(process.env.MODEL_PROVIDER || 'mock').toLowerCase();
   if (kind === 'xinghuo' || kind === 'real') return new XinghuoProvider();
+  if (kind === 'openai' || kind === 'openai-compatible' || kind === 'compatible') {
+    return new OpenAICompatProvider();
+  }
   return new MockModel();
 }
 
-module.exports = { getModelProvider, MockModel, XinghuoProvider };
+module.exports = { getModelProvider, MockModel, XinghuoProvider, OpenAICompatProvider };
